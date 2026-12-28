@@ -1,46 +1,26 @@
+# AnyDesk Code Sender — suporte remoto com consentimento
+
+> **Uso responsável:** esta é uma ferramenta de **suporte técnico com o consentimento do cliente**. O cliente executa o script sabendo o que ele faz — baixar/iniciar o AnyDesk e enviar o código de acesso ao técnico — e pode encerrar a sessão a qualquer momento, fechando o AnyDesk. Nunca use esta ferramenta para acessar o computador de outra pessoa sem a autorização expressa dela.
+
 💻 Hacker Chat Host - AnyDesk ID via P2P
 
 Este projeto é uma interface web estilizada no estilo hacker (verde-neon em fundo preto) que utiliza PeerJS para criar uma comunicação direta peer-to-peer (P2P) entre dois navegadores. O objetivo principal é permitir que, ao executar um script .bat gerado, o cliente envie automaticamente o código do AnyDesk para o host.
 
-🚀 Funcionalidades
+## 🚀 Funcionalidades
 
-Interface terminal hacker (monoespaçada, verde-neon).
+- Interface terminal hacker (monoespaçada, verde-neon).
+- Gera e permite o download de um arquivo .bat a partir de um template .cdfb.
+- Substitui automaticamente o placeholder `seuidaqui` pelo ID do host gerado pelo PeerJS.
+- Envia o conteúdo via conexão P2P diretamente para o navegador do host.
+- Caixa de mensagens para comunicação bidirecional em tempo real.
+- `cliente.html`: página do cliente que recebe o código de sessão do técnico e o ID do AnyDesk (por parâmetros na URL ou preenchimento manual) e envia o ID ao técnico via PeerJS, somente após o cliente clicar em enviar.
 
-Gera e permite o download de um arquivo .bat a partir de um template .cdfb.
+## 🧪 Tecnologias Usadas
 
-Substitui automaticamente o placeholder seuidaqui pelo ID do host gerado pelo PeerJS.
+HTML5, CSS3 e JavaScript puro, PeerJS (WebRTC) e script Batch/PowerShell para Windows.
 
-Envia o conteúdo via conexão P2P diretamente para o navegador do host.
+## 🔒 Segurança e privacidade
 
-Caixa de mensagens para comunicação bidirecional em tempo real.
-
-🧪 Tecnologias Usadas
-
-HTML5, CSS3 e JavaScript puro
-
-PeerJS (para conexão P2P via WebRTC)
-
-📁 Como Usar
-
-Abra o arquivo host.html no navegador.
-
-Clique no botão Importar Arquivo e selecione o arquivo base.cdfb.
-
-O ID do host será automaticamente inserido no local do placeholder seuidaqui.
-
-Clique no botão Baixar .bat para gerar e baixar o arquivo .bat com o ID do host.
-
-Envie esse arquivo .bat para o usuário que deseja se conectar.
-
-Quando o usuário executar o .bat, o código será enviado automaticamente via P2P para você (host).
-
-⚠️ Atenção: toda vez que a página for atualizada, o ID do host será perdido e será necessário repetir o processo (abrir, importar, gerar e reenviar o .bat).
-
-⚠️ Aviso Legal
-
-Este projeto é fornecido apenas para fins educacionais. O uso indevido pode ser considerado ilegal. O autor não se responsabiliza por quaisquer danos causados. Use com responsabilidade e sempre com o consentimento das partes envolvidas.
-
-
-🤝 Contribuições
-
-Sinta-se à vontade para abrir issues ou enviar pull requests com melhorias e correções.
+- O código do AnyDesk é enviado diretamente ao navegador do técnico pela conexão P2P, sem servidor próprio de armazenamento.
+- O cliente só envia o código ao executar o script / clicar em enviar, com conhecimento do que está fazendo.
+- A sessão de suporte pode ser encerrada pelo cliente a qualquer momento.
