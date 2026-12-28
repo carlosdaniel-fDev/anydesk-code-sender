@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suporte Remoto — Enviar código AnyDesk</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<style>
+  body { background:#000; color:#00ff00; font-family:monospace; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; padding:16px; box-sizing:border-box; }
+  .box { max-width:520px; width:100%; border:1px solid #00ff00; padding:24px; }
+  label { display:block; margin:16px 0 6px; }
+  input { width:100%; box-sizing:border-box; background:#111; color:#00ff00; border:1px solid #00ff00; padding:10px; font-family:monospace; }
+  button { margin-top:20px; width:100%; background:#003300; color:#00ff00; border:1px solid #00ff00; padding:12px; font-family:monospace; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  #status { margin-top:16px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Suporte remoto com consentimento</h1>
+  <p>Esta página envia o seu código do AnyDesk ao técnico de suporte que você autorizou. Nada é enviado até você clicar no botão abaixo. Você pode encerrar a sessão a qualquer momento fechando o AnyDesk.</p>
+  <label for="host">Código de sessão do técnico</label>
+  <input id="host" autocomplete="off" placeholder="Código informado pelo técnico">
+  <label for="anydesk">Seu código do AnyDesk</label>
+  <input id="anydesk" autocomplete="off" inputmode="numeric" placeholder="Ex.: 123456789">
+  <button id="enviar">Autorizo e enviar meu código ao técnico</button>
+  <div id="status"></div>
+</div>
+<script>
+  // Derivado de base_code.cdfb: conecta via PeerJS ao ID do técnico (host)
+  // e envia a mensagem "Código AnyDesk: <id>", que o index.html exibe.
+  // Os valores podem vir na URL (?host=...&id=...) ou ser digitados.
+  const params = new URLSearchParams(location.search);
+  const hostInput = document.getElementById('host');
+  const idInput = document.getElementById('anydesk');
+  const status = document.getElementById('status');
+  const botao = document.getElementById('enviar');
+  hostInput.value = params.get('host') || params.get('sessao') || params.get('codigo') || '';
+  idInput.value = params.get('id') || params.get('anydesk') || '';
+
+  botao.addEventListener('click', () => {
+    const host = hostInput.value.trim();
+    const anydeskId = idInput.value.trim();
+    if (!host || !anydeskId) {
+      status.textContent = 'Preencha o código de sessão do técnico e o seu código do AnyDesk.';
+      return;
+    }
+    botao.disabled = true;
+    status.textContent = 'Conectando ao técnico...';
+    const peer = new Peer();
+    peer.on('open', () => {
+      const conn = peer.connect(host);
+      conn.on('open', () => {
+        conn.send('Código AnyDesk: ' + anydeskId);
+        status.textContent = 'Código enviado ao técnico. Aguarde as instruções dele. Você pode encerrar a sessão a qualquer momento fechando o AnyDesk.';
+        setTimeout(() => peer.destroy(), 1000);
+      });
+      conn.on('error', (err) => {
+        status.textContent = 'Erro na conexão: ' + err;
+        botao.disabled = false;
+      });
+    });
+    peer.on('error', (err) => {
+      status.textContent = 'Erro: ' + err + '. Confira o código de sessão e tente novamente.';
+      botao.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
